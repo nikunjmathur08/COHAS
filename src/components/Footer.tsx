@@ -68,7 +68,7 @@ const Footer = () => {
 
       {/* Attribution (moved up a bit) */}
       <div className="absolute bottom-2 md:bottom-4 left-1/2 -translate-x-1/2 text-center z-10 text-white/70 text-md sm:text-2xl">
-        Created with <span className="text-red-400">❤️</span> by <a href="https://nikunjmathur.vercel.app" className="underline">Nikunj</a>
+        created with <span className="text-red-400">❤️</span> by <a href="https://nikunjmathur.vercel.app" className="underline">nikunj</a>
       </div>
     </footer>
   );

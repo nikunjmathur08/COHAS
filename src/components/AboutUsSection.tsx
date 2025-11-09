@@ -9,7 +9,7 @@ const stats = [
   {label: "Programs Running", endValue: 4},
   { label: "Happy Donators", endValue: 120, suffix: "+" },
   { label: "Dedicated Volunteers", endValue: 50, suffix: "+" },
-  { label: "Donations to Poor", endValue: 1200000, suffix: "K" },
+  { label: "Donations to Poor", endValue: 120, suffix: "K" },
 ];
 
 const AboutUsSection = () => (
@@ -46,32 +46,30 @@ const StatsSection = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    ScrollTrigger.config({
+      limitCallbacks: true,
+      autoRefreshEvents: "DOMContentLoaded,load,resize"
+    });
+
     const ctx = gsap.context(() => {
-      const elements = gsap.utils.toArray(".count");
+      gsap.utils.toArray<HTMLElement>(".count").forEach((el) => {
+        const endValue = parseInt(el.dataset.end || '0', 10);
+        const suffix = el.dataset.suffix || "";
 
-      elements.forEach((el) => {
-        const element = el as HTMLElement;
-        const endValue = parseInt(element.getAttribute("data-end") || "0");
-        const suffix = element.getAttribute("data=suffix") || "";
+        let obj = { val: 0 };
 
-        gsap.fromTo(
-          element,
-          { innerText: 0},
-          {
-            innerText: endValue,
-            duration: 2,
-            ease: "power1.out",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 90%",
-            },
-            snap: { innerText: 1 },
-            modifiers: {
-              innerText: (value) =>
-                Math.floor(value).toLocaleString() + suffix,
-            },
-          }
-        );
+        gsap.to(obj, {
+          val: endValue,
+          duration: 2,
+          ease: "power1.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+          },
+          onUpdate: () => {
+            el.textContent = Math.floor(obj.val).toLocaleString() + suffix;
+          },
+        });
       });
     }, sectionRef);
 

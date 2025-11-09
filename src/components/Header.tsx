@@ -8,6 +8,7 @@ const Header = () => {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [programOpen, setProgramOpen] = useState(false);
   const [involveOpen, setInvolveOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<null | 'about' | 'program' | 'involve'>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
@@ -48,9 +49,7 @@ const Header = () => {
         buttonRef.current &&
         !buttonRef.current.contains(event.target as Node)
       ) {
-        setIsMenuOpen(false);
-        setAboutOpen(false);
-        setProgramOpen(false);
+        setOpenDropdown(null);
       }
     };
 
@@ -72,8 +71,8 @@ const Header = () => {
       <nav className="hidden md:flex space-x-8 text-lg items-center">
         <div 
           className='relative'
-          onMouseEnter={() => setAboutOpen(true)}
-          onMouseLeave={() => setAboutOpen(false)}
+          onMouseEnter={() => setOpenDropdown('about')}
+          onMouseLeave={() => setOpenDropdown(null)}
         >
           <a
             href='#about'
